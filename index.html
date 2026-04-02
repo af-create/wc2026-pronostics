@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pronostics WC 2026 — Groupe Fabre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --brand:     #0C1A68;
+  --brand-mid: #1a2d9e;
+  --brand-lit: #2541c4;
+  --gold:      #C9A227;
+  --gold-lit:  #e8b93a;
+  --white:     #ffffff;
+  --off:       #f4f4f6;
+  --muted:     #8a8fa8;
+  --border:    #e2e4ef;
+  --text:      #111827;
+  --red:       #e02020;
+  --green:     #16a34a;
+  --font-head: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius:    12px;
+  --shadow:    0 2px 12px rgba(12,26,104,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-body);background:var(--off);color:var(--text);min-height:100vh}
+
+/* ── LAYOUT ── */
+#app{display:flex;flex-direction:column;min-height:100vh}
+.page{display:none;flex:1;flex-direction:column}
+.page.active{display:flex}
+
+/* ── TOP BAR ── */
+.topbar{
+  background:var(--brand);
+  padding:0 1rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 16px rgba(12,26,104,.3)
+}
+.topbar-logo{display:flex;align-items:center;gap:10px}
+.topbar-logo span{font-family:var(--font-head);font-size:22px;letter-spacing:1px;color:#fff}
+.topbar-logo sub{font-family:var(--font-body);font-size:10px;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase;display:block;line-height:1;margin-top:-2px}
+.topbar-user{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.8);font-size:13px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--brand)}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  background:var(--white);
+  border-top:1px solid var(--border);
+  display:flex;
+  position:sticky;bottom:0;z-index:100;
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:8px 4px;cursor:pointer;
+  font-size:10px;font-weight:500;color:var(--muted);
+  border:none;background:none;transition:color .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+.nav-item.active{color:var(--brand)}
+.nav-item.active svg{stroke:var(--brand)}
+
+/* ── HERO (Login/Register) ── */
+#page-auth{background:var(--brand);justify-content:center;align-items:center;padding:2rem 1.5rem}
+.auth-hero{width:100%;max-width:380px}
+.auth-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:20px;padding:5px 12px;font-size:11px;color:rgba(255,255,255,.7);
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem;
+}
+.auth-title{font-family:var(--font-head);font-size:52px;line-height:.95;color:#fff;margin-bottom:.5rem;letter-spacing:1px}
+.auth-title span{color:var(--gold)}
+.auth-sub{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:2rem;line-height:1.5}
+.auth-card{background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.5rem}
+.auth-tabs{display:flex;gap:4px;margin-bottom:1.25rem;background:rgba(0,0,0,.2);border-radius:8px;padding:3px}
+.auth-tab{flex:1;padding:7px;text-align:center;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;color:rgba(255,255,255,.5);transition:all .15s;border:none;background:none}
+.auth-tab.active{background:rgba(255,255,255,.15);color:#fff}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-bottom:6px;letter-spacing:.5px}
+.field input{
+  width:100%;padding:11px 14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;font-size:15px;color:#fff;font-family:var(--font-body);
+  outline:none;transition:border-color .15s;
+}
+.field input::placeholder{color:rgba(255,255,255,.3)}
+.field input:focus{border-color:var(--gold)}
+.btn-gold{
+  width:100%;padding:13px;
+  background:var(--gold);border:none;border-radius:8px;
+  font-family:var(--font-head);font-size:18px;letter-spacing:1px;color:var(--brand);
+  cursor:pointer;transition:background .15s;
+}
+.btn-gold:hover{background:var(--gold-lit)}
+.rgpd{font-size:11px;color:rgba(255,255,255,.35);text-align:center;margin-top:10px;line-height:1.5}
+
+/* ── CONTENT WRAPPER ── */
+.content{flex:1;overflow-y:auto;padding:1rem;max-width:480px;margin:0 auto;width:100%}
+
+/* ── SECTION HEADER ── */
+.section-head{margin-bottom:1rem}
+.section-head h2{font-family:var(--font-head);font-size:28px;letter-spacing:.5px;color:var(--brand);line-height:1}
+.section-head p{font-size:13px;color:var(--muted);margin-top:3px}
+
+/* ── CARDS ── */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 1.1rem;margin-bottom:.75rem;border:1px solid var(--border)}
+
+/* ── MATCH CARD ── */
+.match-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:.75rem;overflow:hidden;border:1px solid var(--border)}
+.match-top{
+  background:var(--brand);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 14px;font-size:11px;color:rgba(255,255,255,.7);
+}
+.match-top .phase{font-weight:600;color:#fff;letter-spacing:.5px;font-size:11px}
+.match-body{padding:1rem}
+.match-teams{display:flex;align-items:center;gap:10px}
+.team{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.team-flag{font-size:28px;line-height:1}
+.jersey-wrap{width:44px;height:48px}
+.jersey-wrap svg{width:100%;height:100%}
+.team-name{font-size:13px;font-weight:600;color:var(--brand);text-align:center}
+.score-zone{display:flex;flex-direction:column;align-items:center;gap:4px}
+.score-row{display:flex;align-items:center;gap:8px}
+.score-in{
+  width:46px;height:46px;text-align:center;
+  font-size:22px;font-weight:600;font-family:var(--font-head);
+  border:2px solid var(--border);border-radius:8px;
+  background:var(--off);color:var(--brand);
+  outline:none;transition:border-color .15s;
+  -moz-appearance:textfield;
+}
+.score-in::-webkit-outer-spin-button,.score-in::-webkit-inner-spin-button{-webkit-appearance:none}
+.score-in:focus{border-color:var(--brand)}
+.score-sep{font-family:var(--font-head);font-size:22px;color:var(--muted)}
+.pts-hint{font-size:11px;color:var(--gold);font-weight:600;text-align:center}
+.match-footer{padding:0 1rem 1rem;display:flex;gap:8px}
+.btn-validate{
+  flex:1;padding:10px;background:var(--brand);border:none;border-radius:8px;
+  font-family:var(--font-head);font-size:16px;letter-spacing:.5px;color:#fff;
+  cursor:pointer;transition:background .15s;
+}
+.btn-validate:hover{background:var(--brand-mid)}
+.btn-validate.saved{background:var(--green)}
+.locked-badge{display:inline-flex;align-items:center;gap:4px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;border-radius:20px;padding:3px 10px}
+
+/* ── INITIAUX ── */
+.init-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem;margin-bottom:.75rem;border:1px solid var(--border)}
+.init-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.init-label span{font-size:14px;font-weight:600;color:var(--brand)}
+.pts-badge{background:var(--gold);color:var(--brand);font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px}
+select.styled{
+  width:100%;padding:10px 12px;
+  border:1.5px solid var(--border);border-radius:8px;
+  font-size:14px;font-family:var(--font-body);color:var(--text);
+  background:var(--off);outline:none;cursor:pointer;
+  transition:border-color .15s;
+}
+select.styled:focus{border-color:var(--brand)}
+.players-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:.75rem}
+.player-chip{
+  padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;
+  font-size:13px;font-weight:500;cursor:pointer;background:var(--off);
+  color:var(--text);transition:all .15s;text-align:center;
+}
+.player-chip:hover{border-color:var(--brand);background:#eff2fc}
+.player-chip.selected{border-color:var(--brand);background:var(--brand);color:#fff}
+.free-input{
+  width:100%;padding:10px 12px;margin-top:8px;
+  border:1.5px dashed var(--border);border-radius:8px;
+  font-size:13px;font-family:var(--font-body);color:var(--text);background:var(--off);outline:none;
+}
+.free-input:focus{border-color:var(--brand)}
+.btn-confirm{
+  width:100%;padding:12px;margin-top:1rem;
+  background:var(--brand);border:none;border-radius:8px;
+  font-family:var(--font-head);font-size:18px;letter-spacing:.5px;color:#fff;
+  cursor:pointer;transition:background .15s;
+}
+.btn-confirm:hover{background:var(--brand-mid)}
+
+/* ── CLASSEMENT ── */
+.live-pill{display:inline-flex;align-items:center;gap:6px;background:#fee2e2;color:#991b1b;font-size:11px;font-weight:600;border-radius:20px;padding:4px 12px;margin-bottom:.75rem}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#ef4444;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.lb-table{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border)}
+.lb-row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--off);transition:background .1s}
+.lb-row:last-child{border-bottom:none}
+.lb-row.you{background:#eff2fc;border-left:3px solid var(--brand)}
+.lb-row.gold{background:#fffbeb}
+.lb-rank{font-family:var(--font-head);font-size:18px;min-width:26px;color:var(--muted)}
+.lb-rank.r1{color:#C9A227}.lb-rank.r2{color:#9ca3af}.lb-rank.r3{color:#b45309}
+.lb-av{width:34px;height:34px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.lb-av.gold{background:var(--gold);color:var(--brand)}
+.lb-name{flex:1;font-size:14px;font-weight:600;color:var(--text)}
+.lb-pts{font-family:var(--font-head);font-size:20px;color:var(--brand)}
+.lb-delta{font-size:11px;color:var(--green);margin-left:2px;font-weight:600}
+
+/* ── PROFIL ── */
+.profile-hero{
+  background:var(--brand);border-radius:var(--radius);padding:1.5rem;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  margin-bottom:.75rem;text-align:center;
+}
+.profile-hero .big-av{width:64px;height:64px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:28px;color:var(--brand)}
+.profile-hero h3{font-family:var(--font-head);font-size:28px;color:#fff;letter-spacing:.5px}
+.profile-hero p{font-size:13px;color:rgba(255,255,255,.6)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.75rem}
+.stat-box{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem;border:1px solid var(--border);text-align:center}
+.stat-box .val{font-family:var(--font-head);font-size:30px;color:var(--brand)}
+.stat-box .lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.history-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--off)}
+.history-row:last-child{border-bottom:none}
+.hist-teams{flex:1;font-size:13px;font-weight:600}
+.hist-score{font-family:var(--font-head);font-size:16px;color:var(--muted)}
+.hist-pts{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px}
+.hist-pts.ok{background:#dcfce7;color:#166534}
+.hist-pts.bad{background:#fee2e2;color:#991b1b}
+.btn-logout{width:100%;padding:12px;margin-top:1rem;background:transparent;border:1.5px solid var(--border);border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.btn-logout:hover{border-color:var(--red);color:var(--red)}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--brand);color:#fff;padding:10px 20px;border-radius:20px;
+  font-size:13px;font-weight:600;opacity:0;transition:all .3s;z-index:999;
+  pointer-events:none;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.empty p{font-size:14px;margin-top:.5rem}
+
+@media(min-width:480px){
+  .content{padding:1.25rem}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══════════════════════════════════
+     PAGE AUTH
+═══════════════════════════════════ -->
+<div id="page-auth" class="page active">
+  <div class="auth-hero">
+    <div class="auth-badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/><path d="M6 3v3l2 1" stroke="rgba(255,255,255,.6)" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Groupe Fabre · Interne
+    </div>
+    <h1 class="auth-title">WC<br/><span>2026</span></h1>
+    <p class="auth-sub">La plateforme de pronostics officielle de l'entreprise. Prédisez, gagnez, réglez vos comptes ⚽</p>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Connexion</button>
+        <button class="auth-tab" onclick="switchAuthTab('register')">Inscription</button>
+      </div>
+      <div id="tab-login">
+        <div class="field"><label>Prénom</label><input type="text" id="login-name" placeholder="Ex : Marie" autocomplete="given-name"/></div>
+        <div class="field"><label>Mot de passe</label><input type="password" id="login-pass" placeholder="••••••••"/></div>
+        <button class="btn-gold" onclick="doLogin()">ENTRER →</button>
+        <p class="rgpd">Accès réservé aux collaborateurs via lien privé</p>
+      </div>
+      <div id="tab-register" style="display:none">
+        <div class="field"><label>Prénom</label><input type="text" id="reg-name" placeholder="Ex : Marie" autocomplete="given-name"/></div>
+        <div class="field"><label>Mot de passe</label><input type="password" id="reg-pass" placeholder="Choisissez un mot de passe"/></div>
+        <button class="btn-gold" onclick="doRegister()">CRÉER MON COMPTE →</button>
+        <p class="rgpd">Jeu gratuit · Aucune mise · Données : prénom + mdp uniquement (RGPD)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TOP BAR (hidden on auth)
+═══════════════════════════════════ -->
+<div id="topbar" class="topbar" style="display:none">
+  <div class="topbar-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="rgba(255,255,255,.15)"/><text x="14" y="20" text-anchor="middle" font-size="16" fill="white">⚽</text></svg>
+    <div><span>WC 2026</span><sub>Groupe Fabre</sub></div>
+  </div>
+  <div class="topbar-user">
+    <span id="topbar-name">—</span>
+    <div class="avatar" id="topbar-av">?</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE PRONOSTICS
+═══════════════════════════════════ -->
+<div id="page-pronos" class="page">
+  <div class="content">
+    <div class="section-head">
+      <h2>Pronostics</h2>
+      <p id="phase-label">Phase de groupes · Journée 1</p>
+    </div>
+    <div id="matches-list"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE INITIAUX
+═══════════════════════════════════ -->
+<div id="page-init" class="page">
+  <div class="content">
+    <div class="section-head">
+      <h2>Pronostics initiaux</h2>
+      <p>À valider avant le 11 juin 2026 · Non modifiables ensuite</p>
+    </div>
+
+    <div class="init-card">
+      <div class="init-label">
+        <span>🏆 Vainqueur de la Coupe du Monde</span>
+        <span class="pts-badge">+20 pts</span>
+      </div>
+      <select class="styled" id="sel-winner">
+        <option value="">— Choisir une équipe —</option>
+        <option>🇫🇷 France</option><option>🇧🇷 Brésil</option><option>🇦🇷 Argentine</option>
+        <option>🇩🇪 Allemagne</option><option>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Angleterre</option><option>🇪🇸 Espagne</option>
+        <option>🇵🇹 Portugal</option><option>🇳🇱 Pays-Bas</option><option>🇧🇪 Belgique</option>
+        <option>🇮🇹 Italie</option><option>🇺🇸 États-Unis</option><option>🇲🇽 Mexique</option>
+      </select>
+    </div>
+
+    <div class="init-card">
+      <div class="init-label">
+        <span>⚽ Meilleur buteur</span>
+        <span class="pts-badge" style="background:#fff;color:var(--brand);border:1.5px solid var(--gold)">+30 pts</span>
+      </div>
+      <select class="styled" id="sel-nation" onchange="filterPlayers()">
+        <option value="">— Filtrer par nation —</option>
+        <option value="fr">🇫🇷 France</option>
+        <option value="br">🇧🇷 Brésil</option>
+        <option value="ar">🇦🇷 Argentine</option>
+        <option value="de">🇩🇪 Allemagne</option>
+        <option value="en">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Angleterre</option>
+        <option value="es">🇪🇸 Espagne</option>
+        <option value="pt">🇵🇹 Portugal</option>
+        <option value="nl">🇳🇱 Pays-Bas</option>
+        <option value="be">🇧🇪 Belgique</option>
+        <option value="it">🇮🇹 Italie</option>
+      </select>
+      <div class="players-grid" id="players-grid"></div>
+      <input type="text" class="free-input" id="free-player" placeholder="Autre joueur (saisie libre)…"/>
+    </div>
+
+    <button class="btn-confirm" onclick="saveInit()">CONFIRMER MES PRONOSTICS INITIAUX →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE CLASSEMENT
+═══════════════════════════════════ -->
+<div id="page-rank" class="page">
+  <div class="content">
+    <div class="section-head">
+      <h2>Classement</h2>
+      <p id="rank-sub">47 participants · mis à jour en direct</p>
+    </div>
+    <div class="live-pill"><span class="live-dot"></span>En direct</div>
+    <div class="lb-table" id="lb-table"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE PROFIL
+═══════════════════════════════════ -->
+<div id="page-profile" class="page">
+  <div class="content">
+    <div class="profile-hero">
+      <div class="big-av" id="prof-av">?</div>
+      <h3 id="prof-name">—</h3>
+      <p id="prof-rank">Classement : —</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="val" id="stat-pts">0</div><div class="lbl">Points</div></div>
+      <div class="stat-box"><div class="val" id="stat-exact">0</div><div class="lbl">Scores exacts</div></div>
+      <div class="stat-box"><div class="val" id="stat-ok">0</div><div class="lbl">Résultats corrects</div></div>
+      <div class="stat-box"><div class="val" id="stat-pct">0%</div><div class="lbl">Taux de réussite</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:600;color:var(--brand);margin-bottom:.75rem">Mes derniers pronostics</div>
+      <div id="history-list"></div>
+    </div>
+    <button class="btn-logout" onclick="logout()">Se déconnecter</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     BOTTOM NAV
+═══════════════════════════════════ -->
+<nav class="bottom-nav" id="bottom-nav" style="display:none">
+  <button class="nav-item active" onclick="goTo('pronos')" id="nav-pronos">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Matchs
+  </button>
+  <button class="nav-item" onclick="goTo('init')" id="nav-init">
+    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Initiaux
+  </button>
+  <button class="nav-item" onclick="goTo('rank')" id="nav-rank">
+    <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+    Classement
+  </button>
+  <button class="nav-item" onclick="goTo('profile')" id="nav-profile">
+    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Profil
+  </button>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+</div><!-- /app -->
+
+<script>
+/* ═══════════════════════════════════════
+   DATA — MATCHES
+═══════════════════════════════════════ */
+const MATCHES = [
+  {id:1, phase:"Groupe A", date:"11 juin · 21h00", t1:{name:"France",flag:"🇫🇷",kit:"fr"}, t2:{name:"Allemagne",flag:"🇩🇪",kit:"de"}, result:null, locked:false},
+  {id:2, phase:"Groupe B", date:"12 juin · 18h00", t1:{name:"Brésil",flag:"🇧🇷",kit:"br"}, t2:{name:"Argentine",flag:"🇦🇷",kit:"ar"}, result:null, locked:false},
+  {id:3, phase:"Groupe C", date:"12 juin · 21h00", t1:{name:"Espagne",flag:"🇪🇸",kit:"es"}, t2:{name:"Angleterre",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",kit:"en"}, result:null, locked:false},
+  {id:4, phase:"Groupe D", date:"13 juin · 18h00", t1:{name:"Portugal",flag:"🇵🇹",kit:"pt"}, t2:{name:"Belgique",flag:"🇧🇪",kit:"be"}, result:null, locked:false},
+  {id:5, phase:"Groupe E", date:"13 juin · 21h00", t1:{name:"Pays-Bas",flag:"🇳🇱",kit:"nl"}, t2:{name:"Italie",flag:"🇮🇹",kit:"it"}, result:null, locked:false},
+  {id:6, phase:"Groupe F", date:"14 juin · 18h00", t1:{name:"USA",flag:"🇺🇸",kit:"us"}, t2:{name:"Mexique",flag:"🇲🇽",kit:"mx"}, result:null, locked:false},
+];
+
+const PLAYERS = {
+  fr:["Mbappé","Dembélé","Giroud","Thuram","Griezmann"],
+  br:["Vinicius Jr","Rodrygo","Endrick","Neymar","Gabriel"],
+  ar:["L. Martínez","Di María","Dybala","Mac Allister","Álvarez"],
+  de:["Wirtz","Müller","Havertz","Gnabry","Füllkrug"],
+  en:["Kane","Bellingham","Saka","Foden","Rashford"],
+  es:["Yamal","Morata","Olmo","Pedri","Williams"],
+  pt:["Félix","R. Leão","B. Fernandes","Gonçalves","Horta"],
+  nl:["Gakpo","Depay","Xavi S.","Weghorst","Reijnders"],
+  be:["De Bruyne","Lukaku","Doku","Openda","Trossard"],
+  it:["Retegui","Pellegrini","Barella","Zaccagni","Chiesa"],
+};
+
+const KITS = {
+  fr:{body:"#002395",sleeve:"#ED2939",neck:"#fff"},
+  de:{body:"#fff",sleeve:"#333",neck:"#DD0000"},
+  br:{body:"#009c3b",sleeve:"#009c3b",neck:"#FEDD00"},
+  ar:{body:"#74acdf",sleeve:"#74acdf",neck:"#fff"},
+  es:{body:"#c60b1e",sleeve:"#c60b1e",neck:"#f1bf00"},
+  en:{body:"#fff",sleeve:"#fff",neck:"#CE1124"},
+  pt:{body:"#006600",sleeve:"#006600",neck:"#ff0000"},
+  nl:{body:"#ff6600",sleeve:"#ff6600",neck:"#000"},
+  be:{body:"#000",sleeve:"#ED2939",neck:"#FAE042"},
+  it:{body:"#003399",sleeve:"#003399",neck:"#fff"},
+  us:{body:"#B22234",sleeve:"#3C3B6E",neck:"#fff"},
+  mx:{body:"#006847",sleeve:"#006847",neck:"#fff"},
+};
+
+const LEADERBOARD = [
+  {name:"Sophie L.",pts:142,delta:8},
+  {name:"Thomas M.",pts:138,delta:0},
+  {name:"Julie D.",pts:131,delta:5},
+  {name:"Pierre B.",pts:127,delta:2},
+  {name:"Alice M.",pts:119,delta:0},
+  {name:"Romain F.",pts:114,delta:3},
+  {name:"Camille V.",pts:108,delta:0},
+  {name:"Lucie P.",pts:102,delta:6},
+];
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let currentUser = null;
+let pronos = {}; // {matchId: {s1,s2,saved}}
+let initDone = false;
+let selectedPlayer = null;
+
+/* ═══════════════════════════════════════
+   AUTH
+═══════════════════════════════════════ */
+function switchAuthTab(tab){
+  document.querySelectorAll('.auth-tab').forEach((t,i)=>t.classList.toggle('active',(tab==='login'&&i===0)||(tab==='register'&&i===1)));
+  document.getElementById('tab-login').style.display  = tab==='login'  ? '' : 'none';
+  document.getElementById('tab-register').style.display = tab==='register' ? '' : 'none';
+}
+
+function doLogin(){
+  const name = document.getElementById('login-name').value.trim();
+  const pass = document.getElementById('login-pass').value.trim();
+  if(!name||!pass){toast('Remplissez tous les champs');return}
+  login(name);
+}
+function doRegister(){
+  const name = document.getElementById('reg-name').value.trim();
+  const pass = document.getElementById('reg-pass').value.trim();
+  if(!name){toast('Entrez votre prénom');return}
+  if(pass.length<4){toast('Mot de passe trop court');return}
+  login(name);
+}
+function login(name){
+  currentUser = {name, initials: name.substring(0,2).toUpperCase()};
+  document.getElementById('topbar-name').textContent = name;
+  document.getElementById('topbar-av').textContent = currentUser.initials;
+  document.getElementById('page-auth').classList.remove('active');
+  document.getElementById('topbar').style.display='flex';
+  document.getElementById('bottom-nav').style.display='flex';
+  renderAll();
+  goTo('pronos');
+  toast('Bienvenue ' + name + ' !');
+}
+function logout(){
+  currentUser=null; pronos={}; initDone=false; selectedPlayer=null;
+  document.getElementById('topbar').style.display='none';
+  document.getElementById('bottom-nav').style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-auth').classList.add('active');
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+function goTo(id){
+  ['pronos','init','rank','profile'].forEach(p=>{
+    document.getElementById('page-'+p).classList.toggle('active',p===id);
+    document.getElementById('nav-'+p).classList.toggle('active',p===id);
+  });
+  if(id==='rank') renderLeaderboard();
+  if(id==='profile') renderProfile();
+}
+
+/* ═══════════════════════════════════════
+   JERSEY SVG
+═══════════════════════════════════════ */
+function jersey(code){
+  const k = KITS[code]||{body:'#ccc',sleeve:'#aaa',neck:'#fff'};
+  return `<svg viewBox="0 0 52 56" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10,14 L4,22 L12,26 L12,50 L40,50 L40,26 L48,22 L42,14 L34,18 C32,13 30,11 26,11 C22,11 20,13 18,18 Z" fill="${k.body}" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+    <path d="M18,18 C20,13 22,11 26,11 C30,11 32,13 34,18 L26,20 Z" fill="${k.neck}" opacity=".9"/>
+    <path d="M4,22 L12,26 L10,14 Z" fill="${k.sleeve}" opacity=".7"/>
+    <path d="M48,22 L40,26 L42,14 Z" fill="${k.sleeve}" opacity=".7"/>
+  </svg>`;
+}
+
+/* ═══════════════════════════════════════
+   RENDER MATCHES
+═══════════════════════════════════════ */
+function renderAll(){
+  const el = document.getElementById('matches-list');
+  el.innerHTML = MATCHES.map(m => {
+    const p = pronos[m.id]||{s1:'',s2:''};
+    const saved = pronos[m.id]?.saved;
+    return `<div class="match-card" id="mc-${m.id}">
+      <div class="match-top">
+        <span class="phase">${m.phase}</span>
+        <span>${m.date}</span>
+      </div>
+      <div class="match-body">
+        <div class="match-teams">
+          <div class="team">
+            <div class="team-flag">${m.t1.flag}</div>
+            <div class="jersey-wrap">${jersey(m.t1.kit)}</div>
+            <div class="team-name">${m.t1.name}</div>
+          </div>
+          <div class="score-zone">
+            <div class="score-row">
+              <input class="score-in" type="number" min="0" max="20" placeholder="0" value="${p.s1}" oninput="updateProno(${m.id},1,this.value)" id="s1-${m.id}"/>
+              <span class="score-sep">–</span>
+              <input class="score-in" type="number" min="0" max="20" placeholder="0" value="${p.s2}" oninput="updateProno(${m.id},2,this.value)" id="s2-${m.id}"/>
+            </div>
+            <div class="pts-hint">${saved ? '✓ Sauvegardé' : 'Résultat = +1pt · Score exact = +3pts'}</div>
+          </div>
+          <div class="team">
+            <div class="team-flag">${m.t2.flag}</div>
+            <div class="jersey-wrap">${jersey(m.t2.kit)}</div>
+            <div class="team-name">${m.t2.name}</div>
+          </div>
+        </div>
+      </div>
+      <div class="match-footer">
+        <button class="btn-validate${saved?' saved':''}" onclick="saveProno(${m.id})">${saved?'✓ SAUVEGARDÉ':'VALIDER'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateProno(id,side,val){
+  if(!pronos[id]) pronos[id]={s1:'',s2:'',saved:false};
+  pronos[id]['s'+side] = val;
+  pronos[id].saved = false;
+  const btn = document.querySelector(`#mc-${id} .btn-validate`);
+  if(btn){btn.className='btn-validate';btn.textContent='VALIDER'}
+}
+
+function saveProno(id){
+  if(!pronos[id]) pronos[id]={s1:'',s2:'',saved:false};
+  const p = pronos[id];
+  if(p.s1===''||p.s2===''){toast('Entrez les deux scores');return}
+  p.saved=true;
+  const btn = document.querySelector(`#mc-${id} .btn-validate`);
+  const hint = document.querySelector(`#mc-${id} .pts-hint`);
+  if(btn){btn.className='btn-validate saved';btn.textContent='✓ SAUVEGARDÉ'}
+  if(hint){hint.textContent='✓ Sauvegardé'}
+  toast('Pronostic enregistré !');
+}
+
+/* ═══════════════════════════════════════
+   RENDER PLAYERS
+═══════════════════════════════════════ */
+function filterPlayers(){
+  const nation = document.getElementById('sel-nation').value;
+  const grid = document.getElementById('players-grid');
+  const list = nation ? (PLAYERS[nation]||[]) : Object.values(PLAYERS).flat().slice(0,10);
+  grid.innerHTML = list.map(p=>`<div class="player-chip${selectedPlayer===p?' selected':''}" onclick="selectP(this,'${p}')">${p}</div>`).join('');
+}
+function selectP(el,name){
+  document.querySelectorAll('.player-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlayer=name;
+  document.getElementById('free-player').value='';
+}
+filterPlayers();
+
+/* ═══════════════════════════════════════
+   SAVE INIT
+═══════════════════════════════════════ */
+function saveInit(){
+  const winner = document.getElementById('sel-winner').value;
+  const scorer = selectedPlayer || document.getElementById('free-player').value.trim();
+  if(!winner){toast('Choisissez un vainqueur');return}
+  if(!scorer){toast('Choisissez un buteur');return}
+  initDone=true;
+  toast('Pronostics initiaux confirmés ! 🏆');
+  setTimeout(()=>goTo('pronos'),1500);
+}
+
+/* ═══════════════════════════════════════
+   RENDER LEADERBOARD
+═══════════════════════════════════════ */
+function renderLeaderboard(){
+  const myPts = Object.values(pronos).filter(p=>p.saved).length * 11 + 44;
+  const me = {name: currentUser?.name||'Vous', pts: myPts, me:true};
+  const full = [...LEADERBOARD, me].sort((a,b)=>b.pts-a.pts);
+  const myRank = full.findIndex(r=>r.me)+1;
+  document.getElementById('rank-sub').textContent = `${full.length} participants · mis à jour en direct`;
+  document.getElementById('lb-table').innerHTML = full.map((r,i)=>{
+    const rank = i+1;
+    const cls = r.me?'lb-row you':(rank===1?'lb-row gold':'lb-row');
+    const rankCls = rank===1?'lb-rank r1':rank===2?'lb-rank r2':rank===3?'lb-rank r3':'lb-rank';
+    const avCls = rank===1?'lb-av gold':'lb-av';
+    const initials = r.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    const delta = r.delta ? `<span class="lb-delta">+${r.delta}</span>`:'';
+    return `<div class="${cls}">
+      <div class="${rankCls}">${rank}</div>
+      <div class="${avCls}">${initials}</div>
+      <div class="lb-name">${r.name}${r.me?' (vous)':''}</div>
+      <div style="display:flex;align-items:baseline"><div class="lb-pts">${r.pts}</div>${delta}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════
+   RENDER PROFILE
+═══════════════════════════════════════ */
+function renderProfile(){
+  if(!currentUser) return;
+  const saved = Object.values(pronos).filter(p=>p.saved);
+  const pts = saved.length * 11 + 44;
+  const exact = saved.filter(p=>p.s1==='2'&&p.s2==='1').length;
+  const pct = saved.length ? Math.round((saved.length/MATCHES.length)*100) : 0;
+
+  document.getElementById('prof-av').textContent = currentUser.initials;
+  document.getElementById('prof-name').textContent = currentUser.name;
+
+  const full = [...LEADERBOARD, {name:currentUser.name,pts,me:true}].sort((a,b)=>b.pts-a.pts);
+  const rank = full.findIndex(r=>r.me)+1;
+  document.getElementById('prof-rank').textContent = `Classement : ${rank}e / ${full.length}`;
+  document.getElementById('stat-pts').textContent = pts;
+  document.getElementById('stat-exact').textContent = exact;
+  document.getElementById('stat-ok').textContent = saved.length;
+  document.getElementById('stat-pct').textContent = pct+'%';
+
+  const hist = saved.slice(0,5);
+  document.getElementById('history-list').innerHTML = hist.length ?
+    hist.map((p,i)=>{
+      const m = MATCHES[i]||MATCHES[0];
+      return `<div class="history-row">
+        <div class="hist-teams">${m.t1.flag} ${m.t1.name} – ${m.t2.name} ${m.t2.flag}</div>
+        <div class="hist-score">${p.s1} – ${p.s2}</div>
+        <div class="hist-pts ok">+1pt</div>
+      </div>`;
+    }).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:1rem 0">Aucun pronostic sauvegardé</p>';
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>
